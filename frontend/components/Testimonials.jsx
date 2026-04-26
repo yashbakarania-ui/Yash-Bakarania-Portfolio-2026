@@ -11,7 +11,7 @@ export default function Testimonials({ list = [] }) {
   useEffect(() => { if (!list.length) return; const id = setInterval(next, 7000); return () => clearInterval(id); }, [list.length]);
   if (!t) return null;
   return (
-    <section className="section bg-[var(--bg-elevated)] border-y border-[var(--line)]">
+    <section id="testimonials" className="section bg-[var(--bg-elevated)] border-y border-[var(--line)]">
       <div className="container-x">
         <div className="flex items-end justify-between mb-12">
           <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">— 06 / Words</span>
