@@ -8,7 +8,8 @@ export const artist = {
   subtagline: "From still ideas to moving stories.",
   discipline: "3D Animation & Motion Graphics",
   location: "Available Worldwide / Mumbai, IN",
-  email: "hello@yashbakarania.com",
+  email: "yashbakaraniya.work@gmail.com",
+  phone: "+91 72268 63202",
   available: true,
   bio: `I'm Yash — a motion artist obsessed with the moment a static frame learns how to breathe. I direct, design, and animate with a focus on cinematic storytelling, sculpting feeling through type, texture, light, and timing.\n\nFrom commercial campaigns to experimental short-form, I blend 3D craft with AI-assisted ideation to ship work that feels like a held breath — then a release.`,
   stats: [

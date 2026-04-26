@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mail, Phone } from "lucide-react";
 import { artist, marqueeWords } from "../data/mock";
 
 const Footer = () => {
@@ -24,11 +24,11 @@ const Footer = () => {
   return (
     <footer className="relative overflow-hidden">
       {/* Big marquee word */}
-      <div className="py-10 border-y border-[var(--line)] overflow-hidden">
+      <div className="py-8 sm:py-12 border-y border-[var(--line)] overflow-hidden">
         <div className="marquee-track reverse slow">
           {items.map((w, i) => (
             <div key={i} className="flex items-center">
-              <span className="font-display text-[14vw] md:text-[8vw] uppercase tracking-tight whitespace-nowrap px-8 outline-text">
+              <span className="font-display text-[14vw] md:text-[8vw] uppercase tracking-tight whitespace-nowrap px-6 sm:px-10 outline-text">
                 {w}
               </span>
               <span className="dot-sep" />
@@ -37,27 +37,60 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="container-x py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div className="container-x pt-16 sm:pt-20 lg:pt-24 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 lg:gap-12">
+          {/* Brand block */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent)] text-black font-display text-xl leading-none">Y</span>
-              <span className="font-grotesk text-sm tracking-[0.22em] uppercase">{artist.name}</span>
+            <div className="flex items-center gap-3 mb-7">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--accent)] text-black font-display text-xl leading-none">
+                Y
+              </span>
+              <div>
+                <div className="font-grotesk text-[13px] tracking-[0.22em] uppercase">
+                  {artist.name}
+                </div>
+                <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mt-1">
+                  Motion Artist
+                </div>
+              </div>
             </div>
-            <h3 className="font-display text-4xl md:text-5xl uppercase leading-tight">
+            <h3 className="font-display text-[40px] sm:text-[48px] md:text-[44px] lg:text-[52px] uppercase leading-[0.95]">
               From still ideas <br />
               <span className="outline-text">to moving stories.</span>
             </h3>
-            <p className="mt-6 font-grotesk text-[14px] text-[var(--ink-muted)] max-w-md">
+            <p className="mt-7 font-grotesk text-[14px] leading-relaxed text-[var(--ink-muted)] max-w-md">
               Studio of one. Available for select brand films, title design and AI-driven shorts.
             </p>
+
+            {/* Direct contact */}
+            <div className="mt-10 space-y-4">
+              <a
+                href={`mailto:${artist.email}`}
+                className="flex items-center gap-3 group hover:text-[var(--accent)] transition-colors"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--line)] group-hover:border-[var(--accent)] transition-colors">
+                  <Mail size={14} />
+                </span>
+                <span className="font-grotesk text-[14px] break-all">{artist.email}</span>
+              </a>
+              <a
+                href={`tel:${artist.phone.replace(/\s/g, "")}`}
+                className="flex items-center gap-3 group hover:text-[var(--accent)] transition-colors"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--line)] group-hover:border-[var(--accent)] transition-colors">
+                  <Phone size={14} />
+                </span>
+                <span className="font-grotesk text-[14px]">{artist.phone}</span>
+              </a>
+            </div>
           </div>
 
+          {/* Navigate */}
           <div className="md:col-span-3">
-            <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-4">
+            <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-5">
               Navigate
             </div>
-            <ul className="space-y-2 font-grotesk text-[14px]">
+            <ul className="space-y-3 font-grotesk text-[14px]">
               {[
                 ["Showreel", "#showreel"],
                 ["Works", "#works"],
@@ -67,34 +100,52 @@ const Footer = () => {
                 ["Contact", "#contact"]
               ].map(([label, href]) => (
                 <li key={href}>
-                  <a href={href} className="hover:text-[var(--accent)] transition-colors">{label}</a>
+                  <a
+                    href={href}
+                    className="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors group"
+                  >
+                    <span className="w-3 h-px bg-[var(--line)] group-hover:bg-[var(--accent)] transition-colors" />
+                    {label}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* Elsewhere */}
           <div className="md:col-span-4">
-            <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-4">
+            <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-5">
               Elsewhere
             </div>
-            <ul className="space-y-2 font-grotesk text-[14px]">
+            <ul className="space-y-3 font-grotesk text-[14px]">
               {artist.socials.map((s) => (
-                <li key={s.label} className="flex items-center justify-between">
-                  <a href={s.url} className="hover:text-[var(--accent)] transition-colors">{s.label}</a>
-                  <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)]">{s.handle}</span>
+                <li
+                  key={s.label}
+                  className="flex items-center justify-between gap-4 py-2 border-b border-[var(--line)]"
+                >
+                  <a href={s.url} className="hover:text-[var(--accent)] transition-colors">
+                    {s.label}
+                  </a>
+                  <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)] truncate">
+                    {s.handle}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
+        {/* Bottom bar */}
+        <div className="mt-16 sm:mt-20 pt-7 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-5 sm:gap-7 flex-wrap">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
               © {new Date().getFullYear()} {artist.name}
             </span>
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
               {time}
+            </span>
+            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] hidden sm:inline">
+              All rights reserved
             </span>
           </div>
           <a

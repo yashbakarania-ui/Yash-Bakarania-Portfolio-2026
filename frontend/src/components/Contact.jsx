@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Send, Check } from "lucide-react";
+import { ArrowUpRight, Send, Check, Mail, Phone, MapPin } from "lucide-react";
 import { artist } from "../data/mock";
 import { toast } from "sonner";
 
@@ -25,7 +25,6 @@ const Contact = () => {
       toast.error("Please fill in your name, email, and a short message.");
       return;
     }
-    // Save to localStorage so the form feels alive (frontend-only mock)
     const all = JSON.parse(localStorage.getItem("yash_inquiries") || "[]");
     all.push({ ...form, at: new Date().toISOString() });
     localStorage.setItem("yash_inquiries", JSON.stringify(all));
@@ -33,63 +32,87 @@ const Contact = () => {
     toast.success("Brief received. I'll be in touch within 48 hours.");
     setTimeout(() => {
       setSent(false);
-      setForm({ name: "", email: "", company: "", service: SERVICES[0], budget: BUDGETS[1], message: "" });
+      setForm({
+        name: "",
+        email: "",
+        company: "",
+        service: SERVICES[0],
+        budget: BUDGETS[1],
+        message: ""
+      });
     }, 2400);
   };
 
   return (
     <section id="contact" className="section">
       <div className="container-x">
-        <div className="flex items-end justify-between mb-12">
-          <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
+        <div className="flex items-end justify-between mb-10 sm:mb-14 gap-4 flex-wrap">
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
             — 07 / Contact
           </span>
-          <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
             Currently booking Q4 2025
           </span>
         </div>
 
-        <h2 className="h-display text-[16vw] md:text-[12vw] leading-[0.86]">
+        <h2 className="h-display text-[18vw] sm:text-[14vw] md:text-[11vw] leading-[0.86]">
           <div className="reveal">Let's make</div>
           <div className="reveal" style={{ transitionDelay: "100ms" }}>
             it <span style={{ color: "var(--accent)" }}>move.</span>
           </div>
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mt-16">
-          {/* Left: meta */}
-          <div className="md:col-span-4 space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mt-14 lg:mt-20">
+          {/* Left: contact info */}
+          <div className="lg:col-span-4 space-y-10 lg:space-y-12">
             <div>
-              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-3">
-                Direct
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-4 flex items-center gap-2">
+                <Mail size={12} /> Email
               </div>
               <a
                 href={`mailto:${artist.email}`}
-                className="font-display text-3xl md:text-4xl uppercase leading-tight hover:text-[var(--accent)] transition-colors"
+                className="block font-display text-[24px] sm:text-[28px] md:text-[24px] xl:text-[28px] uppercase leading-[1.05] hover:text-[var(--accent)] transition-colors break-all"
               >
                 {artist.email}
               </a>
             </div>
+
             <div>
-              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-3">
-                Studio
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-4 flex items-center gap-2">
+                <Phone size={12} /> Phone
               </div>
-              <div className="font-grotesk text-[15px] text-[var(--ink)]">{artist.location}</div>
+              <a
+                href={`tel:${artist.phone.replace(/\s/g, "")}`}
+                className="block font-display text-[28px] sm:text-[32px] md:text-[28px] xl:text-[34px] uppercase leading-[1.05] hover:text-[var(--accent)] transition-colors"
+              >
+                {artist.phone}
+              </a>
             </div>
+
             <div>
-              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-3">
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-4 flex items-center gap-2">
+                <MapPin size={12} /> Studio
+              </div>
+              <div className="font-grotesk text-[15px] leading-relaxed text-[var(--ink)]">
+                {artist.location}
+              </div>
+            </div>
+
+            <div>
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-5">
                 Elsewhere
               </div>
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 {artist.socials.map((s) => (
                   <li key={s.label}>
                     <a
                       href={s.url}
-                      className="group flex items-center justify-between gap-4 py-2 border-b border-[var(--line)] hover:border-[var(--ink)] transition-colors"
+                      className="group flex items-center justify-between gap-4 py-3 border-b border-[var(--line)] hover:border-[var(--ink)] transition-colors"
                     >
                       <span className="font-grotesk text-[14px]">{s.label}</span>
-                      <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors flex items-center gap-2">
-                        {s.handle} <ArrowUpRight size={12} />
+                      <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors flex items-center gap-2">
+                        <span className="hidden sm:inline">{s.handle}</span>
+                        <ArrowUpRight size={12} />
                       </span>
                     </a>
                   </li>
@@ -99,7 +122,10 @@ const Contact = () => {
           </div>
 
           {/* Right: form */}
-          <form onSubmit={submit} className="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
+          <form
+            onSubmit={submit}
+            className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-9"
+          >
             <Field label="Your name" required>
               <input
                 value={form.name}
@@ -129,7 +155,7 @@ const Contact = () => {
               />
             </Field>
             <Field label="Service">
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-2">
                 {SERVICES.map((s) => (
                   <button
                     type="button"
@@ -147,7 +173,7 @@ const Contact = () => {
               </div>
             </Field>
             <Field label="Budget" full>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-2">
                 {BUDGETS.map((b) => (
                   <button
                     type="button"
@@ -175,12 +201,24 @@ const Contact = () => {
               />
             </Field>
 
-            <div className="md:col-span-2 flex items-center justify-between gap-6 pt-2">
-              <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-[var(--ink-muted)] max-w-md">
+            <div className="sm:col-span-2 flex items-center justify-between gap-6 flex-wrap pt-4">
+              <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-[var(--ink-muted)] max-w-md leading-relaxed">
                 By sending you agree this brief is for project scoping only — nothing more.
               </p>
-              <button type="submit" className={`btn-solid ${sent ? "!bg-[var(--accent)] !border-[var(--accent)]" : ""}`} data-cursor-label="send">
-                {sent ? (<><Check size={14} /> Sent</>) : (<>Send Brief <Send size={14} /></>)}
+              <button
+                type="submit"
+                className={`btn-solid ${sent ? "!bg-[var(--accent)] !border-[var(--accent)]" : ""}`}
+                data-cursor-label="send"
+              >
+                {sent ? (
+                  <>
+                    <Check size={14} /> Sent
+                  </>
+                ) : (
+                  <>
+                    Send Brief <Send size={14} />
+                  </>
+                )}
               </button>
             </div>
           </form>
@@ -208,7 +246,7 @@ const Contact = () => {
 };
 
 const Field = ({ label, children, required, full }) => (
-  <label className={`block ${full ? "md:col-span-2" : ""}`}>
+  <label className={`block ${full ? "sm:col-span-2" : ""}`}>
     <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] flex items-center gap-2">
       {label} {required && <span className="text-[var(--accent)]">*</span>}
     </span>
