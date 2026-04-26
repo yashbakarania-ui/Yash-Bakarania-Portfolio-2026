@@ -1,5 +1,6 @@
 import React from "react";
-import { artist, recognition } from "../data/mock";
+import { Link } from "react-router-dom";
+import { artist } from "../data/mock";
 
 const About = () => {
   return (
@@ -27,12 +28,12 @@ const About = () => {
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                 <div>
                   <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-white/80">
-                    Studio / Mumbai
+                    In Imaginary World / Unreal Engine
                   </div>
                   <div className="font-display text-2xl md:text-3xl uppercase mt-1">{artist.name}</div>
                 </div>
                 <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-white/80">
-                  Est. 2019
+                  Est. 2022
                 </span>
               </div>
             </div>
@@ -52,7 +53,7 @@ const About = () => {
             </div>
 
             {/* KPIs */}
-            <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+            <div className="mt-12 grid grid-cols-3 gap-6 md:gap-10">
               {artist.stats.map((s) => (
                 <div key={s.label} className="reveal">
                   <div className="hairline mb-3" />
@@ -64,24 +65,15 @@ const About = () => {
               ))}
             </div>
 
-            {/* Recognition */}
-            <div className="mt-14">
-              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-4">
-                Recognition
-              </div>
-              <ul className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
-                {recognition.map((r, i) => (
-                  <li
-                    key={i}
-                    className="flex items-center justify-between py-4 hover:pl-2 transition-all"
-                  >
-                    <span className="font-grotesk text-[15px]">{r}</span>
-                    <span className="font-mono text-[11px] tracking-[0.28em] uppercase text-[var(--ink-muted)]">
-                      0{i + 1}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-10">
+              <Link
+                to="/journey"
+                className="btn-magnetic"
+                data-cursor-label="my journey"
+              >
+                Read My Journey
+                <span aria-hidden>→</span>
+              </Link>
             </div>
           </div>
         </div>

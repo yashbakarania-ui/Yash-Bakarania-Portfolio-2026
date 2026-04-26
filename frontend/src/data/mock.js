@@ -7,23 +7,47 @@ export const artist = {
   tagline: "Ideas don't stay still here.",
   subtagline: "From still ideas to moving stories.",
   discipline: "3D Animation & Motion Graphics",
-  location: "Available Worldwide / Mumbai, IN",
+  location: "Rajkot, IN / Available Worldwide",
   email: "yashbakaraniya.work@gmail.com",
   phone: "+91 72268 63202",
   available: true,
   bio: `I'm Yash — a motion artist obsessed with the moment a static frame learns how to breathe. I direct, design, and animate with a focus on cinematic storytelling, sculpting feeling through type, texture, light, and timing.\n\nFrom commercial campaigns to experimental short-form, I blend 3D craft with AI-assisted ideation to ship work that feels like a held breath — then a release.`,
   stats: [
-    { label: "Years in motion", value: "06" },
-    { label: "Frames rendered", value: "1.2M+" },
-    { label: "Brands shipped", value: "40+" },
-    { label: "Awards & features", value: "11" }
+    { label: "Years in motion", value: "04" },
+    { label: "Clients shipped", value: "100+" },
+    { label: "Frames rendered", value: "1.2M+" }
   ],
   socials: [
-    { label: "Instagram", handle: "@yash.motion", url: "#" },
-    { label: "Behance", handle: "/yashbakarania", url: "#" },
-    { label: "Vimeo", handle: "/yashbakarania", url: "#" },
-    { label: "YouTube", handle: "@yashmotion", url: "#" },
-    { label: "LinkedIn", handle: "/in/yash-bakarania", url: "#" }
+    {
+      label: "Instagram",
+      handle: "@yash_bakaraniya",
+      url: "https://www.instagram.com/yash_bakaraniya?igsh=Z3FqajhhMnNpZTl1",
+      status: "live"
+    },
+    {
+      label: "LinkedIn",
+      handle: "/in/yash-bakarania",
+      url: "https://www.linkedin.com/in/yash-bakarania?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      status: "live"
+    },
+    {
+      label: "Behance",
+      handle: "Arriving soon",
+      url: "#",
+      status: "soon"
+    },
+    {
+      label: "Vimeo",
+      handle: "Arriving soon",
+      url: "#",
+      status: "soon"
+    },
+    {
+      label: "YouTube",
+      handle: "@yashmotion",
+      url: "#",
+      status: "soon"
+    }
   ]
 };
 
@@ -194,12 +218,49 @@ export const testimonials = [
   }
 ];
 
-export const recognition = [
-  "Vimeo Staff Pick — 2024",
-  "Motionographer Feature — 2023",
-  "AICP Next Awards — Shortlist 2024",
-  "Adobe MAX Speaker — 2024",
-  "OFFF Festival — Selected 2025"
+export const recognition = [];
+
+export const journey = [
+  {
+    id: "j01",
+    year: "2022",
+    chapter: "Chapter 01",
+    title: "The first frame.",
+    body: "I picked up After Effects in a borrowed bedroom in Rajkot — no studio, no plan, just a stubborn need to make pixels move. The first 'finished' piece was a 9-second logo reveal I rendered overnight on a laptop that hated me. Lorem ipsum placeholder text — replace with the real story.",
+    tag: "Beginnings"
+  },
+  {
+    id: "j02",
+    year: "2023",
+    chapter: "Chapter 02",
+    title: "Learning to direct, not just animate.",
+    body: "Switched from doing 'tasks' to building films. Started studying timing, sound, story, edit — and stopped chasing trends. First 20 paying clients came in this year, mostly through reels and word of mouth. Placeholder text — replace with what really happened.",
+    tag: "Craft"
+  },
+  {
+    id: "j03",
+    year: "2024",
+    chapter: "Chapter 03",
+    title: "3D opened the door.",
+    body: "Dived deep into Blender + Unreal Engine. Realtime 3D, lighting like a cinematographer, treating motion like a camera move. Crossed the 50-client mark and started getting briefs from outside India. Placeholder narrative — to be rewritten.",
+    tag: "3D & Realtime"
+  },
+  {
+    id: "j04",
+    year: "2025",
+    chapter: "Chapter 04",
+    title: "AI as a collaborator, not a shortcut.",
+    body: "Built a hybrid pipeline: AI for ideation and texture, hand-crafted motion for soul. Crossed 100+ clients shipped, started speaking about AI-driven storytelling, and shifted into directing instead of just animating. Placeholder — drop in your real journey here.",
+    tag: "AI Storytelling"
+  },
+  {
+    id: "j05",
+    year: "Now",
+    chapter: "Chapter 05",
+    title: "Currently building \u2014 stay close.",
+    body: "Working on a self-directed short film and a few brand films I can't quite talk about yet. The studio has a name, a discipline, and an obsession. The rest is being written. Placeholder text \u2014 replace with what's next for you.",
+    tag: "What's next"
+  }
 ];
 
 export const marqueeWords = [

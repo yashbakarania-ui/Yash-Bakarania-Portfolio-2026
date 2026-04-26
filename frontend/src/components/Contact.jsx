@@ -103,20 +103,35 @@ const Contact = () => {
                 Elsewhere
               </div>
               <ul className="space-y-1">
-                {artist.socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.url}
-                      className="group flex items-center justify-between gap-4 py-3 border-b border-[var(--line)] hover:border-[var(--ink)] transition-colors"
-                    >
-                      <span className="font-grotesk text-[14px]">{s.label}</span>
-                      <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors flex items-center gap-2">
-                        <span className="hidden sm:inline">{s.handle}</span>
-                        <ArrowUpRight size={12} />
-                      </span>
-                    </a>
-                  </li>
-                ))}
+                {artist.socials.map((s) => {
+                  const soon = s.status === "soon";
+                  const Tag = soon ? "div" : "a";
+                  const props = soon
+                    ? {}
+                    : { href: s.url, target: "_blank", rel: "noopener noreferrer" };
+                  return (
+                    <li key={s.label}>
+                      <Tag
+                        {...props}
+                        className={`group flex items-center justify-between gap-4 py-3 border-b border-[var(--line)] transition-colors ${
+                          soon ? "opacity-70 cursor-not-allowed" : "hover:border-[var(--ink)]"
+                        }`}
+                      >
+                        <span className="font-grotesk text-[14px]">{s.label}</span>
+                        <span
+                          className={`font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase flex items-center gap-2 transition-colors ${
+                            soon
+                              ? "text-[var(--accent)]"
+                              : "text-[var(--ink-muted)] group-hover:text-[var(--ink)]"
+                          }`}
+                        >
+                          <span className="hidden sm:inline">{s.handle}</span>
+                          {!soon && <ArrowUpRight size={12} />}
+                        </span>
+                      </Tag>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

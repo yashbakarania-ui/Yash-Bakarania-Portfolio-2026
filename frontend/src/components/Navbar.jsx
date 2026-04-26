@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { artist } from "../data/mock";
 
 const LINKS = [
@@ -8,6 +9,7 @@ const LINKS = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Services", href: "#services" },
+  { label: "Journey", href: "/journey", route: true },
   { label: "Contact", href: "#contact" }
 ];
 
@@ -29,24 +31,34 @@ const Navbar = () => {
       }`}
     >
       <div className="container-x flex items-center justify-between py-5">
-        <a href="#top" className="flex items-center gap-3 group" data-cursor-label="home">
+        <Link to="/" className="flex items-center gap-3 group" data-cursor-label="home">
           <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent)] text-black font-display text-xl leading-none">Y</span>
           <div className="leading-tight">
             <div className="font-grotesk text-[13px] tracking-[0.22em] uppercase">Yash Bakarania</div>
             <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">Motion Artist</div>
           </div>
-        </a>
+        </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="font-grotesk text-[12px] tracking-[0.22em] uppercase text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
-            >
-              {l.label}
-            </a>
-          ))}
+        <nav className="hidden md:flex items-center gap-7 lg:gap-8">
+          {LINKS.map((l) =>
+            l.route ? (
+              <Link
+                key={l.href}
+                to={l.href}
+                className="font-grotesk text-[12px] tracking-[0.22em] uppercase text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <a
+                key={l.href}
+                href={l.href}
+                className="font-grotesk text-[12px] tracking-[0.22em] uppercase text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
+              >
+                {l.label}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
@@ -74,16 +86,27 @@ const Navbar = () => {
       {open && (
         <div className="md:hidden border-t border-[var(--line)] bg-black">
           <div className="container-x py-6 flex flex-col gap-5">
-            {LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="font-grotesk text-sm tracking-[0.22em] uppercase"
-              >
-                {l.label}
-              </a>
-            ))}
+            {LINKS.map((l) =>
+              l.route ? (
+                <Link
+                  key={l.href}
+                  to={l.href}
+                  onClick={() => setOpen(false)}
+                  className="font-grotesk text-sm tracking-[0.22em] uppercase"
+                >
+                  {l.label}
+                </Link>
+              ) : (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="font-grotesk text-sm tracking-[0.22em] uppercase"
+                >
+                  {l.label}
+                </a>
+              )
+            )}
             <a href="#contact" onClick={() => setOpen(false)} className="btn-solid w-fit">
               Let's Talk <ArrowUpRight size={16} />
             </a>

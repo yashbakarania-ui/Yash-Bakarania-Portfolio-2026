@@ -118,19 +118,35 @@ const Footer = () => {
               Elsewhere
             </div>
             <ul className="space-y-3 font-grotesk text-[14px]">
-              {artist.socials.map((s) => (
-                <li
-                  key={s.label}
-                  className="flex items-center justify-between gap-4 py-2 border-b border-[var(--line)]"
-                >
-                  <a href={s.url} className="hover:text-[var(--accent)] transition-colors">
-                    {s.label}
-                  </a>
-                  <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)] truncate">
-                    {s.handle}
-                  </span>
-                </li>
-              ))}
+              {artist.socials.map((s) => {
+                const soon = s.status === "soon";
+                const Tag = soon ? "div" : "a";
+                const props = soon
+                  ? {}
+                  : { href: s.url, target: "_blank", rel: "noopener noreferrer" };
+                return (
+                  <li
+                    key={s.label}
+                    className="flex items-center justify-between gap-4 py-2 border-b border-[var(--line)]"
+                  >
+                    <Tag
+                      {...props}
+                      className={`transition-colors ${
+                        soon ? "opacity-70 cursor-not-allowed" : "hover:text-[var(--accent)]"
+                      }`}
+                    >
+                      {s.label}
+                    </Tag>
+                    <span
+                      className={`font-mono text-[10px] tracking-[0.22em] uppercase truncate ${
+                        soon ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
+                      }`}
+                    >
+                      {s.handle}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
