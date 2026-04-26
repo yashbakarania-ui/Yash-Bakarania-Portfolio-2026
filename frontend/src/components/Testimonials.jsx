@@ -1,18 +1,26 @@
 import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { testimonials } from "../data/mock";
+import { useTestimonials } from "../lib/useContent";
 
 const Testimonials = () => {
+  const { data: testimonials } = useTestimonials();
+  const list = Array.isArray(testimonials) ? testimonials : [];
   const [i, setI] = useState(0);
-  const next = () => setI((v) => (v + 1) % testimonials.length);
-  const prev = () => setI((v) => (v - 1 + testimonials.length) % testimonials.length);
+
+  const safeI = list.length ? i % list.length : 0;
+  const t = list[safeI];
+
+  const next = () => setI((v) => (list.length ? (v + 1) % list.length : 0));
+  const prev = () => setI((v) => (list.length ? (v - 1 + list.length) % list.length : 0));
 
   useEffect(() => {
+    if (!list.length) return;
     const id = setInterval(next, 7000);
     return () => clearInterval(id);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [list.length]);
 
-  const t = testimonials[i];
+  if (!t) return null;
 
   return (
     <section className="section bg-[var(--bg-elevated)] border-y border-[var(--line)]">
@@ -22,7 +30,7 @@ const Testimonials = () => {
             — 06 / Words
           </span>
           <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
-            {String(i + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+            {String(safeI + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
           </span>
         </div>
 
@@ -32,7 +40,7 @@ const Testimonials = () => {
           </div>
           <div className="md:col-span-9">
             <p
-              key={t.id}
+              key={t.id || safeI}
               className="font-display text-[7vw] md:text-[3.6vw] uppercase leading-[1.05] tracking-tight"
               style={{ animation: "fadeUp 700ms cubic-bezier(.22,1,.36,1)" }}
             >
@@ -66,13 +74,13 @@ const Testimonials = () => {
             </div>
 
             <div className="mt-10 flex gap-2">
-              {testimonials.map((_, idx) => (
+              {list.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setI(idx)}
                   aria-label={`Go to testimonial ${idx + 1}`}
                   className={`h-[3px] transition-all ${
-                    idx === i ? "w-12 bg-[var(--accent)]" : "w-6 bg-[var(--line)]"
+                    idx === safeI ? "w-12 bg-[var(--accent)]" : "w-6 bg-[var(--line)]"
                   }`}
                 />
               ))}

@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import Lenis from "lenis";
 import { ArrowLeft, ArrowDown } from "lucide-react";
 import CustomCursor from "../components/CustomCursor";
-import { journey, artist } from "../data/mock";
+import { artist } from "../data/mock";
+import { useJourney } from "../lib/useContent";
 
 /**
  * Journey page — full scroll-interaction reveal animations
@@ -15,6 +16,8 @@ import { journey, artist } from "../data/mock";
  */
 
 const Journey = () => {
+  const { data: journey } = useJourney();
+  const list = Array.isArray(journey) ? journey : [];
   const [activeIdx, setActiveIdx] = useState(0);
   const [progress, setProgress] = useState(0);
   const sectionsRef = useRef([]);
@@ -127,8 +130,8 @@ const Journey = () => {
 
       {/* Right chapter index */}
       <aside className="hidden lg:flex fixed top-1/2 -translate-y-1/2 right-8 z-30 flex-col gap-4 pointer-events-none">
-        {journey.map((j, i) => (
-          <div key={j.id} className="flex items-center gap-3 justify-end">
+        {list.map((j, i) => (
+          <div key={j.id || i} className="flex items-center gap-3 justify-end">
             <span
               className={`font-mono text-[10px] tracking-[0.3em] uppercase transition-all ${
                 i === activeIdx ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
@@ -190,12 +193,13 @@ const Journey = () => {
       </section>
 
       {/* Chapters */}
-      {journey.map((c, i) => (
+      {list.map((c, i) => (
         <Chapter
-          key={c.id}
+          key={c.id || i}
           chapter={c}
           index={i}
-          last={i === journey.length - 1}
+          last={i === list.length - 1}
+          total={list.length}
           ref={(el) => (sectionsRef.current[i] = el)}
         />
       ))}
@@ -280,7 +284,7 @@ const SplitWords = ({ text }) => (
 );
 
 // Each chapter: pinned year on left, big headline + body on right, with image card
-const Chapter = React.forwardRef(({ chapter, index, last }, ref) => {
+const Chapter = React.forwardRef(({ chapter, index, last, total }, ref) => {
   const isEven = index % 2 === 0;
   return (
     <section
@@ -309,7 +313,7 @@ const Chapter = React.forwardRef(({ chapter, index, last }, ref) => {
               </div>
               <div className="jline mt-6 h-px bg-[var(--ink-muted)]" />
               <div className="mt-4 font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
-                / {String(index + 1).padStart(2, "0")} of {String(journey.length).padStart(2, "0")}
+                / {String(index + 1).padStart(2, "0")} of {String(total || 0).padStart(2, "0")}
               </div>
             </div>
           </div>

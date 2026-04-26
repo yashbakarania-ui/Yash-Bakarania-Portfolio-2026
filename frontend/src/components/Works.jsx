@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
-import { works } from "../data/mock";
+import { useWorks } from "../lib/useContent";
 
 const Works = () => {
+  const { data: works } = useWorks();
+  const list = Array.isArray(works) ? works : [];
   const [filter, setFilter] = useState("All");
-  const cats = ["All", ...Array.from(new Set(works.map((w) => w.category)))];
-  const list = filter === "All" ? works : works.filter((w) => w.category === filter);
+  const cats = ["All", ...Array.from(new Set(list.map((w) => w.category).filter(Boolean)))];
+  const visible = filter === "All" ? list : list.filter((w) => w.category === filter);
 
   return (
     <section id="works" className="section">
@@ -17,7 +19,7 @@ const Works = () => {
             </span>
           </div>
           <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">
-            {String(list.length).padStart(2, "0")} films
+            {String(visible.length).padStart(2, "0")} films
           </span>
         </div>
 
@@ -25,7 +27,6 @@ const Works = () => {
           Recent <span className="outline-text">Films.</span>
         </h2>
 
-        {/* Filter */}
         <div className="flex flex-wrap gap-2 mb-12">
           {cats.map((c) => {
             const active = filter === c;
@@ -45,9 +46,8 @@ const Works = () => {
           })}
         </div>
 
-        {/* Asymmetric grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
-          {list.map((w, i) => {
+          {visible.map((w, i) => {
             const span =
               w.span === "large"
                 ? "md:col-span-8"
@@ -55,10 +55,14 @@ const Works = () => {
                 ? "md:col-span-4"
                 : "md:col-span-6";
             const ratio = w.span === "large" ? "16 / 9" : "4 / 5";
+            const href = w.video_url || "#";
+            const isExternal = !!w.video_url && /^https?:/i.test(w.video_url);
             return (
               <a
-                href="#"
-                key={w.id}
+                href={href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                key={w.id || i}
                 className={`work-card reveal ${span}`}
                 data-cursor-label="watch"
                 style={{ transitionDelay: `${(i % 6) * 60}ms` }}
@@ -76,7 +80,7 @@ const Works = () => {
                     </span>
                   </div>
                   <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.3em] uppercase text-white/80">
-                    {w.index} / {w.year}
+                    {(w.index || String(i + 1).padStart(2, "0"))} / {w.year}
                   </span>
                   <span className="absolute top-4 right-4 font-mono text-[10px] tracking-[0.3em] uppercase text-white/80">
                     {w.category}

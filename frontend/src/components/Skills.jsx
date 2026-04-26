@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { skills } from "../data/mock";
+import { useSkills } from "../lib/useContent";
 
 const Skills = () => {
+  const { data: skills } = useSkills();
+  const list = Array.isArray(skills) ? skills : [];
   const trackRef = useRef(null);
   const [active, setActive] = useState(0);
 
@@ -16,16 +18,13 @@ const Skills = () => {
         const r = el.getBoundingClientRect();
         const cy = r.top + r.height / 2;
         const d = Math.abs(e.clientY - cy);
-        if (d < closestDist) {
-          closestDist = d;
-          closest = idx;
-        }
+        if (d < closestDist) { closestDist = d; closest = idx; }
       });
       setActive(closest);
     };
     track.addEventListener("mousemove", onMove);
     return () => track.removeEventListener("mousemove", onMove);
-  }, []);
+  }, [list.length]);
 
   return (
     <section id="skills" className="section bg-[var(--bg-elevated)] border-y border-[var(--line)]">
@@ -47,17 +46,17 @@ const Skills = () => {
               motion.
             </h2>
             <p className="mt-8 font-grotesk text-[15px] leading-relaxed text-[var(--ink-muted)] max-w-md">
-              Six years living inside these tools — used as instruments, not crutches. Hover any skill to focus the beat.
+              Years living inside these tools — used as instruments, not crutches. Hover any skill to focus the beat.
             </p>
           </div>
 
           <div className="md:col-span-7" ref={trackRef}>
             <ul className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
-              {skills.map((s, i) => {
+              {list.map((s, i) => {
                 const isActive = active === i;
                 return (
                   <li
-                    key={s.name}
+                    key={s.id || s.name}
                     data-skill
                     className="py-7 md:py-9 group transition-all"
                     style={{
@@ -91,10 +90,7 @@ const Skills = () => {
                       </div>
                     </div>
                     <div className="mt-5 bar-track">
-                      <div
-                        className="bar-fill"
-                        style={{ "--w": s.level / 100 }}
-                      />
+                      <div className="bar-fill" style={{ "--w": (s.level || 0) / 100 }} />
                     </div>
                     <div className="mt-3 flex md:hidden items-center justify-between">
                       <span className="font-mono text-[11px] tracking-[0.28em] uppercase text-[var(--ink-muted)]">

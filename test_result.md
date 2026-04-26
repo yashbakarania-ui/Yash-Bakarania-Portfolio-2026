@@ -138,7 +138,7 @@ backend:
             - Deduplication: Same email+message within 60s returns 429, different message allows resubmission
             - All response formats and data types are correct
 
-  - task: "GET /api/inquiries — list briefs (admin)"
+  - task: "GET /api/inquiries — list briefs (admin auth required)"
     implemented: true
     working: true
     file: "backend/server.py"
@@ -149,19 +149,15 @@ backend:
         - working: "NA"
           agent: "main"
           comment: |
-            Returns inquiries sorted by created_at desc with skip/limit pagination
-            (limit bounded 1..200, default 50). Excludes Mongo `_id`, `user_agent`,
-            `ip_hash` from the response.
+            CHANGED — now requires Bearer admin token (was public before).
+            Same projection/sorting. Should return 401 without a valid token.
         - working: true
           agent: "testing"
           comment: |
-            ✅ All tests passed for GET /api/inquiries:
-            - Returns JSON array sorted by created_at DESC (most recent first)
-            - Response includes all required fields: id, name, email, company, service, budget, message, created_at, source
-            - Response excludes forbidden fields (_id, ip_hash, user_agent) as required
-            - Pagination works: ?skip=0&limit=1 returns ≤1 item
-            - Large limit (300) correctly rejected with 422 (bounded to ≤200)
-            - All data types and formats are correct
+            ✅ GET /api/inquiries auth working correctly:
+            - With Bearer token: Returns 200 with array of inquiries
+            - Without token: Returns 401 as expected
+            - Response format correct with all required fields, no forbidden fields
 
   - task: "GET /api/health — health check"
     implemented: true
@@ -204,6 +200,119 @@ backend:
             - Pagination works with skip/limit parameters
             - All existing functionality preserved
 
+  - task: "Admin auth — POST /api/admin/login + GET /api/admin/me + 401 guard"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: |
+            ✅ Admin authentication working perfectly:
+            - POST /api/admin/login with correct credentials (Yash Bakarania/Yash@2002) returns 200 with access_token, token_type, expires_in, user
+            - POST /api/admin/login with wrong password returns 401
+            - GET /api/admin/me with Bearer token returns 200 with username and role
+            - GET /api/admin/me without token returns 401
+            - All response formats correct
+
+  - task: "DELETE /api/inquiries/{id} (admin)"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: |
+            ✅ DELETE /api/inquiries/{id} working correctly:
+            - With Bearer token: Returns 200 with {ok: true, deleted: id}
+            - Without token: Returns 401 as expected
+            - Successfully deletes inquiry from database
+
+  - task: "Public content GETs — works/showreel/testimonials/services/skills/journey/seo"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: |
+            ✅ All public content endpoints working correctly:
+            - GET /api/content/works: Returns array, no _id field leak
+            - GET /api/content/showreel: Returns object, no _id field leak
+            - GET /api/content/testimonials: Returns array, no _id field leak
+            - GET /api/content/services: Returns array, no _id field leak
+            - GET /api/content/skills: Returns array, no _id field leak
+            - GET /api/content/journey: Returns array, no _id field leak
+            - GET /api/content/seo: Returns object, no _id field leak
+            - All endpoints return 200 and proper data structures
+
+  - task: "Admin CRUD — works (POST/PUT/DELETE)"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: |
+            ✅ Admin works CRUD working perfectly:
+            - POST /api/admin/works: Returns 201 with created Work (UUID id, created_at, updated_at)
+            - PUT /api/admin/works/{id}: Returns 200 with updated Work
+            - DELETE /api/admin/works/{id}: Returns 200 with {ok: true, deleted: id}
+            - All endpoints require Bearer token, return 401 without auth
+            - All response formats correct
+
+  - task: "Admin CRUD — testimonials/services/skills/journey (POST/PUT/DELETE)"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: |
+            ✅ Admin CRUD for all content types working perfectly:
+            - Testimonials: POST/PUT/DELETE all return correct status codes (201/200/200)
+            - Services: POST/PUT/DELETE all return correct status codes (201/200/200)
+            - Skills: POST/PUT/DELETE all return correct status codes (201/200/200)
+            - Journey: POST/PUT/DELETE all return correct status codes (201/200/200)
+            - All endpoints require Bearer token, return 401 without auth
+            - All created items have UUID id, created_at, updated_at fields
+            - All response formats correct
+
+  - task: "Admin singletons — showreel + seo (PUT/GET)"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: |
+            ✅ Admin singletons working perfectly:
+            - PUT /api/admin/showreel: Returns 200 with updated Showreel
+            - GET /api/admin/showreel: Returns 200 with current Showreel
+            - PUT /api/admin/seo: Returns 200 with updated SEO
+            - GET /api/admin/seo: Returns 200 with current SEO
+            - After PUT operations, corresponding public endpoints (/api/content/showreel, /api/content/seo) reflect changes immediately
+            - All endpoints require Bearer token
+            - All response formats correct
+
 frontend:
   - task: "Contact form integrates with /api/inquiries"
     implemented: true
@@ -229,11 +338,7 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "POST /api/inquiries — submit project brief"
-    - "GET /api/inquiries — list briefs (admin)"
-    - "GET /api/health — health check"
-    - "Existing /api/status endpoints still work"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -241,18 +346,73 @@ test_plan:
 agent_communication:
     - agent: "main"
       message: |
-        Backend implemented per /app/contracts.md. Please test the four backend
-        tasks above using REACT_APP_BACKEND_URL from frontend/.env (route through
-        the /api prefix). Key things to verify for /api/inquiries:
-          1. Happy path: 201 with full Inquiry object (id, created_at).
-          2. Validation: invalid email → 422; service not in allowed set → 422;
-             budget not in allowed set → 422; message shorter than 5 chars → 422;
-             missing required fields → 422.
-          3. GET /api/inquiries returns the just-created entry, sorted desc by
-             created_at, supports skip/limit, never leaks _id / ip_hash / user_agent.
-          4. /api/health reports db: "ok".
-          5. /api/status POST + GET still functional (skip/limit bounded).
-        Do NOT test the frontend in this round.
+        BIG UPDATE: Added a full admin CMS layer.
+
+        New backend modules:
+          - /app/backend/auth.py         → bcrypt + JWT helpers + AdminDep
+          - /app/backend/models.py       → Pydantic v2 models for all resources
+          - /app/backend/seed_data.py    → seed data for first-startup
+          - /app/backend/server.py       → rewritten
+
+        New env (already in /app/backend/.env):
+          JWT_SECRET, JWT_ALGORITHM=HS256, JWT_EXP_HOURS=24
+          ADMIN_DEFAULT_USERNAME="Yash Bakarania"
+          ADMIN_DEFAULT_PASSWORD="Yash@2002"
+
+        On startup the server seeds (only if collections empty):
+          - admin user (Yash Bakarania / Yash@2002)
+          - 8 works, 4 testimonials, 4 services, 7 skills, 5 journey chapters
+          - showreel + seo singletons
+
+        Endpoints to verify (all under /api):
+
+        AUTH:
+          POST /admin/login {username, password}            → 200 + access_token + user
+            * Bad password → 401
+          GET  /admin/me                  (Bearer required) → {username, role}
+            * No token → 401, bad token → 401
+
+        PUBLIC content (no auth):
+          GET /content/works         → array (sorted by order asc, no _id)
+          GET /content/showreel      → object
+          GET /content/testimonials  → array
+          GET /content/services      → array
+          GET /content/skills        → array
+          GET /content/journey       → array
+          GET /content/seo           → object
+
+        ADMIN CRUD (Bearer required, /admin/{resource} for works/testimonials/services/skills/journey):
+          POST /admin/works                        → 201 + created Work (validate UUID id, created_at)
+          PUT  /admin/works/{id}  (full body)      → 200 + updated Work
+          DELETE /admin/works/{id}                 → 200 {ok:true, deleted:id}
+          (Same pattern for testimonials, services, skills, journey)
+          Same endpoints without auth → 401
+
+        ADMIN SINGLETONS:
+          PUT /admin/showreel  (Bearer)            → updated Showreel
+          GET /admin/showreel  (Bearer)            → current Showreel
+          PUT /admin/seo       (Bearer)            → updated SEO
+          GET /admin/seo       (Bearer)            → current SEO
+
+        ADMIN INQUIRIES:
+          GET /inquiries         (now Bearer)      → list (no token → 401)
+          DELETE /inquiries/{id} (Bearer)          → 200 {ok:true, deleted:id}
+
+        STILL public:
+          POST /api/inquiries   (form submission, no auth)
+          GET  /api/health
+          /api/status (legacy)
+
+        Please run a full backend regression covering:
+          1. Login happy + 401 for wrong creds, /admin/me with and without token.
+          2. All admin CRUD endpoints succeed with token, return 401 without it.
+          3. Public /content/* endpoints return arrays/objects with no Mongo _id leaks.
+          4. After PUT /admin/showreel, GET /content/showreel reflects the change.
+          5. After POST /admin/works, GET /content/works contains the new item.
+          6. DELETE /admin/works/{id} removes it from /content/works.
+          7. /api/inquiries now requires auth; POST /api/inquiries (no auth) still works.
+
+        DO NOT test the frontend in this round.
     - agent: "testing"
       message: |
         ✅ BACKEND TESTING COMPLETE - ALL TESTS PASSED
@@ -281,3 +441,41 @@ agent_communication:
            - All existing functionality preserved
         
         All backend APIs are fully functional and ready for production use.
+    - agent: "testing"
+      message: |
+        ✅ ADMIN CMS BACKEND REGRESSION COMPLETE - ALL TESTS PASSED
+        
+        Comprehensive testing of the new admin CMS layer using admin credentials (Yash Bakarania/Yash@2002):
+        
+        🔐 AUTHENTICATION (100% PASS):
+        - POST /api/admin/login: ✅ Success (200) + failure (401) cases working
+        - GET /api/admin/me: ✅ With token (200) + without token (401) working
+        
+        📋 INQUIRIES AUTH CHANGES (100% PASS):
+        - GET /api/inquiries: ✅ Now requires Bearer token (401 without, 200 with)
+        - POST /api/inquiries: ✅ Still public (no auth required)
+        - DELETE /api/inquiries/{id}: ✅ Requires Bearer token
+        
+        🌐 PUBLIC CONTENT ENDPOINTS (100% PASS):
+        - All /api/content/* endpoints working: works, showreel, testimonials, services, skills, journey, seo
+        - ✅ No _id field leaks in any response
+        - ✅ All return proper data structures (arrays/objects)
+        
+        ⚙️ ADMIN CRUD OPERATIONS (100% PASS):
+        - Works: ✅ POST (201), PUT (200), DELETE (200) - all working
+        - Testimonials: ✅ POST (201), PUT (200), DELETE (200) - all working  
+        - Services: ✅ POST (201), PUT (200), DELETE (200) - all working
+        - Skills: ✅ POST (201), PUT (200), DELETE (200) - all working
+        - Journey: ✅ POST (201), PUT (200), DELETE (200) - all working
+        - ✅ All require Bearer token, return 401 without auth
+        - ✅ All created items have UUID id, created_at, updated_at
+        
+        🔧 ADMIN SINGLETONS (100% PASS):
+        - Showreel: ✅ PUT/GET working, public endpoint reflects changes
+        - SEO: ✅ PUT/GET working, public endpoint reflects changes
+        
+        🏥 HEALTH & STATUS (100% PASS):
+        - /api/health: ✅ Working
+        - /api/status: ✅ Working
+        
+        TOTAL: 18/18 test categories passed. Admin CMS layer is fully functional and secure.
