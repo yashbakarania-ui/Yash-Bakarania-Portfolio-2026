@@ -1,7 +1,10 @@
 import React, { useState } from "react";
+import axios from "axios";
 import { ArrowUpRight, Send, Check, Mail, Phone, MapPin } from "lucide-react";
 import { artist } from "../data/mock";
 import { toast } from "sonner";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const BUDGETS = ["< $5k", "$5k–$15k", "$15k–$40k", "$40k+"];
 const SERVICES = ["3D Animation", "Motion Graphics", "AI Storytelling", "Editing", "Other"];
@@ -16,31 +19,53 @@ const Contact = () => {
     message: ""
   });
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
       toast.error("Please fill in your name, email, and a short message.");
       return;
     }
-    const all = JSON.parse(localStorage.getItem("yash_inquiries") || "[]");
-    all.push({ ...form, at: new Date().toISOString() });
-    localStorage.setItem("yash_inquiries", JSON.stringify(all));
-    setSent(true);
-    toast.success("Brief received. I'll be in touch within 48 hours.");
-    setTimeout(() => {
-      setSent(false);
-      setForm({
-        name: "",
-        email: "",
-        company: "",
-        service: SERVICES[0],
-        budget: BUDGETS[1],
-        message: ""
+    setSubmitting(true);
+    try {
+      await axios.post(`${API}/inquiries`, form, {
+        headers: { "Content-Type": "application/json" },
+        timeout: 15000
       });
-    }, 2400);
+      setSent(true);
+      toast.success("Brief received. I'll be in touch within 48 hours.");
+      setTimeout(() => {
+        setSent(false);
+        setForm({
+          name: "",
+          email: "",
+          company: "",
+          service: SERVICES[0],
+          budget: BUDGETS[1],
+          message: ""
+        });
+      }, 2400);
+    } catch (err) {
+      const status = err?.response?.status;
+      const detail = err?.response?.data?.detail;
+      if (status === 422) {
+        const first = Array.isArray(detail) ? detail[0]?.msg : detail;
+        toast.error(first || "Please check the form and try again.");
+      } else if (status === 429) {
+        toast.error(
+          typeof detail === "string"
+            ? detail
+            : "Too many submissions — give it a moment."
+        );
+      } else {
+        toast.error("Couldn't send the brief. Please email me directly at " + artist.email);
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -222,13 +247,16 @@ const Contact = () => {
               </p>
               <button
                 type="submit"
-                className={`btn-solid ${sent ? "!bg-[var(--accent)] !border-[var(--accent)]" : ""}`}
+                disabled={submitting}
+                className={`btn-solid ${sent ? "!bg-[var(--accent)] !border-[var(--accent)]" : ""} ${submitting ? "opacity-70 cursor-wait" : ""}`}
                 data-cursor-label="send"
               >
                 {sent ? (
                   <>
                     <Check size={14} /> Sent
                   </>
+                ) : submitting ? (
+                  <>Sending…</>
                 ) : (
                   <>
                     Send Brief <Send size={14} />
