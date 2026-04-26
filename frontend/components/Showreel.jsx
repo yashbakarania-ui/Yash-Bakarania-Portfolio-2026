@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
 import { Play, Volume2 } from "lucide-react";
 
 export default function Showreel({ data }) {
@@ -21,7 +20,7 @@ export default function Showreel({ data }) {
           ) : (
             <>
               {data?.poster && (
-                <Image src={data.poster} alt="Showreel poster" fill priority sizes="100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
+                <img src={data.poster} alt="Showreel poster" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/30" />
               <button onClick={() => setPlaying(true)} className="absolute inset-0 flex items-center justify-center" data-cursor-label={ytId ? "play reel" : "reel coming soon"} aria-label="Play showreel" disabled={!ytId}>

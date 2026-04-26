@@ -14,7 +14,6 @@ export async function generateMetadata() {
     title: { default: title, template: "%s · Yash Bakarania" },
     description,
     keywords: seo?.keywords || "",
-    themeColor: seo?.theme_color || "#FF5F1F",
     icons: seo?.favicon_url ? { icon: seo.favicon_url } : undefined,
     openGraph: {
       title,
@@ -31,6 +30,11 @@ export async function generateMetadata() {
       creator: seo?.twitter_handle || undefined
     }
   };
+}
+
+export async function generateViewport() {
+  const seo = await getSeoSingleton();
+  return { themeColor: seo?.theme_color || "#FF5F1F" };
 }
 
 export default function RootLayout({ children }) {

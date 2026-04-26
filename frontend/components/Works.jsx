@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
 import { ArrowUpRight, Play } from "lucide-react";
 
 export default function Works({ list = [] }) {
@@ -30,7 +29,7 @@ export default function Works({ list = [] }) {
             return (
               <a href={href} target={isExternal ? "_blank" : undefined} rel={isExternal ? "noopener noreferrer" : undefined} key={w.id || i} className={`work-card reveal ${span}`} data-cursor-label="watch" style={{ transitionDelay: `${(i % 6) * 60}ms` }}>
                 <div className="relative w-full" style={{ aspectRatio: ratio }}>
-                  {w.poster && <Image src={w.poster} alt={w.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="poster object-cover" />}
+                  {w.poster && <img src={w.poster} alt={w.title} className="poster absolute inset-0 w-full h-full object-cover" />}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/0" />
                   <div className="play"><span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--accent)] text-black"><Play size={20} fill="currentColor" className="ml-0.5" /></span></div>
                   <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.3em] uppercase text-white/80">{(w.index || String(i + 1).padStart(2, "0"))} / {w.year}</span>
