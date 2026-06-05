@@ -85,24 +85,24 @@ export default function Contact() {
             </div>
           </div>
 
-          <form onSubmit={submit} className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-9">
-            <Field label="Your name" required><input className="adm-input" value={form.name} onChange={u("name")} placeholder="Jane Director" data-cursor="text" /></Field>
-            <Field label="Email" required><input type="email" className="adm-input" value={form.email} onChange={u("email")} placeholder="jane@studio.com" data-cursor="text" /></Field>
-            <Field label="Company / Studio"><input className="adm-input" value={form.company} onChange={u("company")} placeholder="Aurora Labs" data-cursor="text" /></Field>
+          <form onSubmit={submit} className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-9" data-testid="contact-form">
+            <Field label="Your name" required><input className="adm-input" value={form.name} onChange={u("name")} placeholder="Jane Director" data-cursor="text" data-testid="contact-name-input" /></Field>
+            <Field label="Email" required><input type="email" className="adm-input" value={form.email} onChange={u("email")} placeholder="jane@studio.com" data-cursor="text" data-testid="contact-email-input" /></Field>
+            <Field label="Company / Studio"><input className="adm-input" value={form.company} onChange={u("company")} placeholder="Aurora Labs" data-cursor="text" data-testid="contact-company-input" /></Field>
             <Field label="Service">
-              <div className="flex flex-wrap gap-2 pt-2">
-                {SERVICES.map((s) => (<button type="button" key={s} onClick={() => setForm((f) => ({ ...f, service: s }))} className={`px-3 py-2 rounded-full border font-mono text-[10px] tracking-[0.22em] uppercase transition-all ${form.service === s ? "bg-[var(--ink)] text-black border-[var(--ink)]" : "border-[var(--line)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]"}`}>{s}</button>))}
+              <div className="flex flex-wrap gap-2 pt-2" data-testid="contact-service-group">
+                {SERVICES.map((s) => (<button type="button" key={s} onClick={() => setForm((f) => ({ ...f, service: s }))} className={`px-3 py-2 rounded-full border font-mono text-[10px] tracking-[0.22em] uppercase transition-all ${form.service === s ? "bg-[var(--ink)] text-black border-[var(--ink)]" : "border-[var(--line)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]"}`} data-testid={`contact-service-${s.toLowerCase().replace(/\s+/g, "-")}-btn`}>{s}</button>))}
               </div>
             </Field>
             <Field label="Budget" full>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {BUDGETS.map((b) => (<button type="button" key={b} onClick={() => setForm((f) => ({ ...f, budget: b }))} className={`px-4 py-2 rounded-full border font-mono text-[11px] tracking-[0.22em] uppercase transition-all ${form.budget === b ? "bg-[var(--accent)] text-black border-[var(--accent)]" : "border-[var(--line)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]"}`}>{b}</button>))}
+              <div className="flex flex-wrap gap-2 pt-2" data-testid="contact-budget-group">
+                {BUDGETS.map((b) => (<button type="button" key={b} onClick={() => setForm((f) => ({ ...f, budget: b }))} className={`px-4 py-2 rounded-full border font-mono text-[11px] tracking-[0.22em] uppercase transition-all ${form.budget === b ? "bg-[var(--accent)] text-black border-[var(--accent)]" : "border-[var(--line)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]"}`} data-testid={`contact-budget-${b.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-btn`}>{b}</button>))}
               </div>
             </Field>
-            <Field label="Project brief" full required><textarea className="adm-textarea" rows={5} value={form.message} onChange={u("message")} placeholder="Tell me about the idea, timeline, deliverables…" data-cursor="text" /></Field>
+            <Field label="Project brief" full required><textarea className="adm-textarea" rows={5} value={form.message} onChange={u("message")} placeholder="Tell me about the idea, timeline, deliverables…" data-cursor="text" data-testid="contact-message-input" /></Field>
             <div className="sm:col-span-2 flex items-center justify-between gap-6 flex-wrap pt-4">
               <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-[var(--ink-muted)] max-w-md leading-relaxed">By sending you agree this brief is for project scoping only — nothing more.</p>
-              <button type="submit" disabled={submitting} className={`btn-solid ${sent ? "!bg-[var(--accent)] !border-[var(--accent)]" : ""} ${submitting ? "opacity-70 cursor-wait" : ""}`} data-cursor-label="send">
+              <button type="submit" disabled={submitting} className={`btn-solid ${sent ? "!bg-[var(--accent)] !border-[var(--accent)]" : ""} ${submitting ? "opacity-70 cursor-wait" : ""}`} data-cursor-label="send" data-testid="contact-submit-btn">
                 {sent ? (<><Check size={14} /> Sent</>) : submitting ? <>Sending…</> : (<>Send Brief <Send size={14} /></>)}
               </button>
             </div>

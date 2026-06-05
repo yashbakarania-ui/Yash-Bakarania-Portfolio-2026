@@ -23,8 +23,8 @@ export default function WorksPage() {
       resource="works" publicGet="/api/content/works"
       emptyForm={empty} fields={fields}
       prepareNew={(list) => ({ ...empty, order: list.length + 1, index: String(list.length + 1).padStart(2, "0") })}
-      renderItem={(w, { onEdit, onDelete }) => (
-        <div key={w.id} className="border border-[var(--line)] rounded-md overflow-hidden flex mb-5">
+      renderItem={(w, { onEdit, onDelete, testid }) => (
+        <div key={w.id} className="border border-[var(--line)] rounded-md overflow-hidden flex mb-5" data-testid={`work-row-${w.id}`}>
           <div className="w-40 sm:w-56 aspect-[4/3] relative bg-black shrink-0">
             {w.poster ? <img src={w.poster} alt={w.title} className="absolute inset-0 w-full h-full object-cover" /> : <div className="absolute inset-0 flex items-center justify-center font-mono text-[10px] uppercase text-[var(--ink-muted)]">No poster</div>}
           </div>
@@ -36,8 +36,8 @@ export default function WorksPage() {
                 <div className="mt-1 font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)]">{w.span} · #{w.order}</div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"><Pencil size={14}/></button>
-                <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors"><Trash2 size={14}/></button>
+                <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" data-testid={testid.edit}><Pencil size={14}/></button>
+                <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors" data-testid={testid.delete}><Trash2 size={14}/></button>
               </div>
             </div>
           </div>

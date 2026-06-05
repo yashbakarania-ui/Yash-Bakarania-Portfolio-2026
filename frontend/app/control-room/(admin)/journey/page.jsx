@@ -19,8 +19,8 @@ export default function JourneyPage() {
       resource="journey" publicGet="/api/content/journey"
       emptyForm={empty} fields={fields}
       prepareNew={(list) => ({ ...empty, order: list.length + 1, chapter: `Chapter ${String(list.length + 1).padStart(2, "0")}` })}
-      renderItem={(j, { onEdit, onDelete }) => (
-        <div key={j.id} className="border border-[var(--line)] rounded-md p-7 mb-5">
+      renderItem={(j, { onEdit, onDelete, testid }) => (
+        <div key={j.id} className="border border-[var(--line)] rounded-md p-7 mb-5" data-testid={`journey-row-${j.id}`}>
           <div className="flex items-start justify-between gap-6 mb-4">
             <div>
               <div className="flex items-center gap-3 flex-wrap">
@@ -31,8 +31,8 @@ export default function JourneyPage() {
               <div className="font-display text-2xl md:text-3xl uppercase mt-3 leading-[1.05]">{j.title}</div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"><Pencil size={14}/></button>
-              <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors"><Trash2 size={14}/></button>
+              <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" data-testid={testid.edit}><Pencil size={14}/></button>
+              <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors" data-testid={testid.delete}><Trash2 size={14}/></button>
             </div>
           </div>
           {j.body && <p className="font-grotesk text-[14px] text-[var(--ink-muted)] line-clamp-3">{j.body}</p>}

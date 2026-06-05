@@ -18,13 +18,13 @@ export default function ServicesPage() {
       resource="services" publicGet="/api/content/services"
       emptyForm={empty} fields={fields}
       prepareNew={(list) => ({ ...empty, order: list.length + 1, number: `/ ${String(list.length + 1).padStart(2, "0")}` })}
-      renderItem={(s, { onEdit, onDelete }) => (
-        <div key={s.id} className="border border-[var(--line)] rounded-md p-7 mb-5">
+      renderItem={(s, { onEdit, onDelete, testid }) => (
+        <div key={s.id} className="border border-[var(--line)] rounded-md p-7 mb-5" data-testid={`service-row-${s.id}`}>
           <div className="flex items-start justify-between mb-4">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">{s.number}</span>
             <div className="flex items-center gap-2">
-              <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"><Pencil size={14}/></button>
-              <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors"><Trash2 size={14}/></button>
+              <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" data-testid={testid.edit}><Pencil size={14}/></button>
+              <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors" data-testid={testid.delete}><Trash2 size={14}/></button>
             </div>
           </div>
           <div className="font-display text-3xl md:text-4xl uppercase leading-[1.05]">{s.title}</div>

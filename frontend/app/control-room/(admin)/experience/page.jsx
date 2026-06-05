@@ -31,8 +31,8 @@ export default function ExperiencePage() {
       resource="experience" publicGet="/api/content/experience"
       emptyForm={empty} fields={fields}
       prepareNew={(list) => ({ ...empty, order: list.length + 1 })}
-      renderItem={(e, { onEdit, onDelete }) => (
-        <div key={e.id} className="border border-[var(--line)] rounded-md p-7 mb-5">
+      renderItem={(e, { onEdit, onDelete, testid }) => (
+        <div key={e.id} className="border border-[var(--line)] rounded-md p-7 mb-5" data-testid={`experience-row-${e.id}`}>
           <div className="flex items-start justify-between gap-4 mb-3 flex-wrap">
             <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] flex items-center gap-3 flex-wrap">
               <span>{e.period}</span>
@@ -40,8 +40,8 @@ export default function ExperiencePage() {
               {e.current && <span className="text-[var(--accent)]">· current</span>}
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"><Pencil size={14}/></button>
-              <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors"><Trash2 size={14}/></button>
+              <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" data-testid={testid.edit}><Pencil size={14}/></button>
+              <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors" data-testid={testid.delete}><Trash2 size={14}/></button>
             </div>
           </div>
           <div className="font-display text-3xl md:text-4xl uppercase leading-[1.05]">{e.role}</div>

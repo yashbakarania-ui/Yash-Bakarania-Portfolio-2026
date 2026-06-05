@@ -18,8 +18,8 @@ export default function SkillsPage() {
       resource="skills" publicGet="/api/content/skills"
       emptyForm={empty} fields={fields}
       prepareNew={(list) => ({ ...empty, order: list.length + 1 })}
-      renderItem={(s, { onEdit, onDelete }) => (
-        <div key={s.id} className="py-6 flex items-center justify-between gap-6 flex-wrap border-b border-[var(--line)]">
+      renderItem={(s, { onEdit, onDelete, testid }) => (
+        <div key={s.id} className="py-6 flex items-center justify-between gap-6 flex-wrap border-b border-[var(--line)]" data-testid={`skill-row-${s.id}`}>
           <div className="flex items-baseline gap-5 min-w-0">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">/ {String(s.order || 0).padStart(2, "0")}</span>
             <span className="font-display text-3xl md:text-4xl uppercase">{s.name}</span>
@@ -30,8 +30,8 @@ export default function SkillsPage() {
               <div className="h-px bg-[var(--line)] relative overflow-hidden"><div className="absolute inset-y-0 left-0 bg-[var(--accent)]" style={{ width: `${s.level}%` }} /></div>
               <div className="mt-1 font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)]">{s.level}% · {s.years} yrs</div>
             </div>
-            <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"><Pencil size={14}/></button>
-            <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors"><Trash2 size={14}/></button>
+            <button onClick={onEdit} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" data-testid={testid.edit}><Pencil size={14}/></button>
+            <button onClick={onDelete} className="px-3 py-2 rounded-full border border-[var(--line)] hover:border-red-500 hover:text-red-500 transition-colors" data-testid={testid.delete}><Trash2 size={14}/></button>
           </div>
         </div>
       )}

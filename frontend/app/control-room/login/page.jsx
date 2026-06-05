@@ -42,19 +42,19 @@ export default function LoginPage() {
           <div className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-3">Control Room</div>
           <h1 className="font-display text-5xl md:text-6xl uppercase leading-[0.95]">Sign <span style={{ color: "var(--accent)" }}>in</span></h1>
         </div>
-        <form onSubmit={submit} className="space-y-7">
+        <form onSubmit={submit} className="space-y-7" data-testid="admin-login-form">
           <label className="block">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] flex items-center gap-2"><User size={12} /> Username</span>
-            <input autoFocus value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Yash Bakarania" className="adm-input mt-2" data-cursor="text" />
+            <input autoFocus value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Yash Bakarania" className="adm-input mt-2" data-cursor="text" data-testid="admin-login-username-input" />
           </label>
           <label className="block">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] flex items-center gap-2 justify-between">
               <span className="flex items-center gap-2"><Lock size={12} /> Password</span>
-              <button type="button" onClick={() => setShow((v) => !v)} className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)] hover:text-[var(--ink)]">{show ? "Hide" : "Show"}</button>
+              <button type="button" onClick={() => setShow((v) => !v)} className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)] hover:text-[var(--ink)]" data-testid="admin-login-toggle-password-btn">{show ? "Hide" : "Show"}</button>
             </span>
-            <input type={show ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="adm-input mt-2" data-cursor="text" />
+            <input type={show ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="adm-input mt-2" data-cursor="text" data-testid="admin-login-password-input" />
           </label>
-          <button type="submit" disabled={busy} className={`btn-solid w-full justify-center ${busy ? "opacity-70 cursor-wait" : ""}`} data-cursor-label="sign in">{busy ? "Signing in…" : (<>Sign In <LogIn size={14} /></>)}</button>
+          <button type="submit" disabled={busy} className={`btn-solid w-full justify-center ${busy ? "opacity-70 cursor-wait" : ""}`} data-cursor-label="sign in" data-testid="admin-login-submit-btn">{busy ? "Signing in…" : (<>Sign In <LogIn size={14} /></>)}</button>
           <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-[var(--ink-muted)] text-center pt-3">Restricted area · admin access only</p>
         </form>
       </div>
