@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Inbox, Film, Clapperboard, Quote, Briefcase, Cpu, Compass, Search, LogOut, Menu, X, ExternalLink } from "lucide-react";
+import { LayoutDashboard, Inbox, Film, Clapperboard, Quote, Briefcase, Cpu, Compass, Search, LogOut, Menu, X, ExternalLink, History } from "lucide-react";
 
 const NAV = [
   { to: "/control-room", label: "Dashboard", icon: LayoutDashboard, exact: true },
@@ -10,6 +10,7 @@ const NAV = [
   { to: "/control-room/works", label: "Selected Works", icon: Film },
   { to: "/control-room/showreel", label: "Showreel", icon: Clapperboard },
   { to: "/control-room/testimonials", label: "Testimonials", icon: Quote },
+  { to: "/control-room/experience", label: "Experience", icon: History },
   { to: "/control-room/services", label: "Services", icon: Briefcase },
   { to: "/control-room/skills", label: "Skills", icon: Cpu },
   { to: "/control-room/journey", label: "Journey", icon: Compass },

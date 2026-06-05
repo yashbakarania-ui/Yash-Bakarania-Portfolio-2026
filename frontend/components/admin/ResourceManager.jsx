@@ -103,6 +103,16 @@ function FieldRender({ field, value, onChange }) {
   if (type === "options") return <label className={`block ${cls}`}>{head}<div className="flex flex-wrap gap-2 pt-2">{options.map((o) => (<button type="button" key={o} onClick={() => onChange(o)} className={`px-4 py-2 rounded-full border font-mono text-[10px] tracking-[0.22em] uppercase transition-all ${value === o ? "bg-[var(--ink)] text-black border-[var(--ink)]" : "border-[var(--line)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]"}`}>{o}</button>))}</div></label>;
   if (type === "range") return <label className={`block ${cls}`}><span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)]">{label} ({value || 0}%)</span><div className="mt-2"><input type="range" min={min || 0} max={max || 100} value={value || 0} onChange={(e) => onChange(e.target.value)} className="w-full accent-[var(--accent)]" /></div></label>;
   if (type === "tags") return <TagsField cls={cls} head={head} hint={hint} value={value || []} onChange={onChange} />;
+  if (type === "boolean") return (
+    <label className={`block ${cls}`}>{head}
+      <div className="flex flex-wrap gap-2 pt-2">
+        {[{ v: true, l: "Yes" }, { v: false, l: "No" }].map(({ v, l }) => (
+          <button type="button" key={l} onClick={() => onChange(v)} className={`px-4 py-2 rounded-full border font-mono text-[10px] tracking-[0.22em] uppercase transition-all ${Boolean(value) === v ? "bg-[var(--ink)] text-black border-[var(--ink)]" : "border-[var(--line)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]"}`}>{l}</button>
+        ))}
+      </div>
+      {hint && <Hint hint={hint}/>}
+    </label>
+  );
   return <label className={`block ${cls}`}>{head}<div className="mt-2"><input type={type} className="adm-input" value={value ?? ""} onChange={(e) => onChange(e.target.value)} /></div>{hint && <Hint hint={hint}/>}</label>;
 }
 function Hint({ hint }) { return <div className="mt-2 font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--ink-muted)] opacity-70">{hint}</div>; }

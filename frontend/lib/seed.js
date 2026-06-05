@@ -41,6 +41,73 @@ export const SEED_SKILLS = [
   { order: 7, name: "AI Storytelling", level: 96, family: "Direction", years: 2 }
 ];
 
+export const SEED_EXPERIENCE = [
+  {
+    order: 1,
+    role: "Motion Designer",
+    company: "Sfumato India Pvt. Ltd.",
+    period: "Aug 2025 – Present",
+    duration: "11 Months",
+    current: true,
+    summary: "Currently working as a Motion Designer, creating impactful visual experiences through motion graphics, animation, and creative storytelling. Responsible for transforming ideas into engaging content that strengthens brand communication across digital platforms.",
+    highlights: [
+      "Motion Graphics & Animation",
+      "Brand Storytelling",
+      "Social Media Campaigns",
+      "Product Promotion Videos",
+      "Creative Concept Development"
+    ]
+  },
+  {
+    order: 2,
+    role: "3D Animator & Motion Graphics Artist",
+    company: "Creatofox Communication Pvt. Ltd.",
+    period: "Aug 2024 – Aug 2025",
+    duration: "1 Year 1 Month",
+    current: false,
+    summary: "Specialized in Motion Graphics, 3D Animation, Video Editing, and VFX for commercial and marketing projects. Worked closely with brands to create visually compelling campaigns, product animations, and digital content.",
+    highlights: [
+      "3D Product Visualization",
+      "CGI & VFX Production",
+      "Commercial Video Editing",
+      "Motion Graphics Design",
+      "Client-Focused Creative Solutions"
+    ]
+  },
+  {
+    order: 3,
+    role: "3D Animator & Motion Graphics Designer",
+    company: "ZequZ Cosmetics",
+    period: "Sep 2023 – Oct 2024",
+    duration: "1 Year 2 Months",
+    current: false,
+    summary: "Contributed to the visual identity and marketing efforts of a growing cosmetics brand through product-focused animations, promotional videos, and social media content designed to increase audience engagement.",
+    highlights: [
+      "Product Animation",
+      "E-commerce Video Content",
+      "Social Media Creatives",
+      "Motion Design",
+      "Visual Brand Communication"
+    ]
+  },
+  {
+    order: 4,
+    role: "News Video Editor",
+    company: "Voice of Day",
+    period: "Jul 2022 – Apr 2023",
+    duration: "10 Months",
+    current: false,
+    summary: "Started my professional journey in the media industry as a News Video Editor. Worked in a fast-paced newsroom environment, producing daily news content while developing strong storytelling, editing, and deadline-management skills.",
+    highlights: [
+      "News Package Editing",
+      "Breaking News Content",
+      "Social Media News Videos",
+      "Fast-Turnaround Production",
+      "Visual Storytelling"
+    ]
+  }
+];
+
 export const SEED_JOURNEY = [
   { order: 1, year: "2022", chapter: "Chapter 01", title: "The first frame.", tag: "Beginnings", body: "I picked up After Effects in a borrowed bedroom in Rajkot — no studio, no plan, just a stubborn need to make pixels move. The first 'finished' piece was a 9-second logo reveal I rendered overnight on a laptop that hated me. Lorem ipsum placeholder text — replace with the real story." },
   { order: 2, year: "2023", chapter: "Chapter 02", title: "Learning to direct, not just animate.", tag: "Craft", body: "Switched from doing 'tasks' to building films. Started studying timing, sound, story, edit — and stopped chasing trends. First 20 paying clients came in this year, mostly through reels and word of mouth. Placeholder text — replace with what really happened." },

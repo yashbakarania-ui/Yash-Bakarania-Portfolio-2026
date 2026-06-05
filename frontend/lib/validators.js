@@ -60,6 +60,17 @@ export const SkillSchema = z.object({
   order: z.coerce.number().int().default(0)
 });
 
+export const ExperienceSchema = z.object({
+  role: z.string().min(1),
+  company: z.string().min(1),
+  period: z.string().optional().default(""),
+  duration: z.string().optional().default(""),
+  current: z.coerce.boolean().optional().default(false),
+  summary: z.string().optional().default(""),
+  highlights: z.array(z.string()).optional().default([]),
+  order: z.coerce.number().int().default(0)
+});
+
 export const JourneySchema = z.object({
   year: z.string().min(1),
   chapter: z.string().optional().default(""),

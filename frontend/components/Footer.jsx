@@ -46,7 +46,7 @@ export default function Footer() {
           <div className="md:col-span-3">
             <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-5">Navigate</div>
             <ul className="space-y-3 font-grotesk text-[14px]">
-              {[["Showreel","/#showreel"],["Works","/#works"],["About","/#about"],["Skills","/#skills"],["Services","/#services"],["Journey","/journey"],["Contact","/#contact"]].map(([label, href]) => (
+              {[["Showreel","/#showreel"],["Works","/#works"],["About","/#about"],["Experience","/#experience"],["Skills","/#skills"],["Services","/#services"],["Journey","/journey"],["Contact","/#contact"]].map(([label, href]) => (
                 <li key={href}><Link href={href} className="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors group"><span className="w-3 h-px bg-[var(--line)] group-hover:bg-[var(--accent)] transition-colors" />{label}</Link></li>
               ))}
             </ul>

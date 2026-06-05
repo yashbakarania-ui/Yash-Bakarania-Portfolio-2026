@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Inbox, Film, Quote, Briefcase, Cpu, Compass, ArrowUpRight, Activity } from "lucide-react";
+import { Inbox, Film, Quote, Briefcase, Cpu, Compass, ArrowUpRight, Activity, History } from "lucide-react";
 import { getDb } from "@/lib/mongo";
 import { ensureSeed } from "@/lib/ensureSeed";
 import { getCurrentAdmin } from "@/lib/auth";
@@ -9,15 +9,16 @@ export const dynamic = "force-dynamic";
 async function loadStats() {
   await ensureSeed();
   const db = await getDb();
-  const [inq, w, t, s, sk, j] = await Promise.all([
+  const [inq, w, t, s, sk, j, ex] = await Promise.all([
     db.collection("inquiries").find({}, { projection: { _id: 0, id: 1, name: 1, email: 1, company: 1, service: 1, budget: 1, message: 1, created_at: 1 } }).sort({ created_at: -1 }).limit(50).toArray(),
     db.collection("works").countDocuments(),
     db.collection("testimonials").countDocuments(),
     db.collection("services").countDocuments(),
     db.collection("skills").countDocuments(),
-    db.collection("journey").countDocuments()
+    db.collection("journey").countDocuments(),
+    db.collection("experience").countDocuments()
   ]);
-  return { recent: inq.slice(0, 5), counts: { inquiries: inq.length, works: w, testimonials: t, services: s, skills: sk, journey: j } };
+  return { recent: inq.slice(0, 5), counts: { inquiries: inq.length, works: w, testimonials: t, services: s, skills: sk, journey: j, experience: ex } };
 }
 
 function Stat({ label, value, icon: Icon, to }) {
@@ -47,6 +48,7 @@ export default async function Dashboard() {
         <Stat label="Inquiries" value={counts.inquiries} icon={Inbox} to="/control-room/inquiries" />
         <Stat label="Selected Works" value={counts.works} icon={Film} to="/control-room/works" />
         <Stat label="Testimonials" value={counts.testimonials} icon={Quote} to="/control-room/testimonials" />
+        <Stat label="Experience" value={counts.experience} icon={History} to="/control-room/experience" />
         <Stat label="Services" value={counts.services} icon={Briefcase} to="/control-room/services" />
         <Stat label="Skills" value={counts.skills} icon={Cpu} to="/control-room/skills" />
         <Stat label="Journey Chapters" value={counts.journey} icon={Compass} to="/control-room/journey" />

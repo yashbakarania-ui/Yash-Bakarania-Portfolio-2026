@@ -3,7 +3,7 @@ import { hashPassword } from "./auth";
 import { uuid, nowISO } from "./utils";
 import {
   SEED_WORKS, SEED_SHOWREEL, SEED_TESTIMONIALS,
-  SEED_SERVICES, SEED_SKILLS, SEED_JOURNEY, SEED_SEO
+  SEED_SERVICES, SEED_SKILLS, SEED_JOURNEY, SEED_SEO, SEED_EXPERIENCE
 } from "./seed";
 
 let seedPromise = null;
@@ -34,6 +34,7 @@ async function _seedOnce() {
   await seedColl("services", SEED_SERVICES);
   await seedColl("skills", SEED_SKILLS);
   await seedColl("journey", SEED_JOURNEY);
+  await seedColl("experience", SEED_EXPERIENCE);
 
   const seedSingleton = async (name, data) => {
     const existing = await db.collection("singletons").findOne({ _id: name });

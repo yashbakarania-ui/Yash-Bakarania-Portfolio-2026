@@ -8,6 +8,7 @@ const LINKS = [
   { label: "Showreel", href: "/#showreel" },
   { label: "Works", href: "/#works" },
   { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
   { label: "Services", href: "/#services" },
   { label: "Testimonials", href: "/#testimonials" },
