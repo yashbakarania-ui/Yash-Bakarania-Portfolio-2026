@@ -8,7 +8,7 @@ export default function Testimonials({ list = [] }) {
   const t = list[safeI];
   const next = () => setI((v) => (list.length ? (v + 1) % list.length : 0));
   const prev = () => setI((v) => (list.length ? (v - 1 + list.length) % list.length : 0));
-  useEffect(() => { if (!list.length) return; const id = setInterval(next, 7000); return () => clearInterval(id); }, [list.length]);
+  useEffect(() => { if (!list.length) return; const id = setInterval(() => setI((v) => (v + 1) % list.length), 7000); return () => clearInterval(id); }, [list.length]);
   if (!t) return null;
   return (
     <section id="testimonials" className="section bg-[var(--bg-elevated)] border-y border-[var(--line)]">

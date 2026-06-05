@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "installCommand": "yarn install --frozen-lockfile=false",
+  "devCommand": "next dev --port 3000",
+  "functions": {
+    "app/api/**/route.js": {
+      "maxDuration": 30
+    }
+  }
+}
