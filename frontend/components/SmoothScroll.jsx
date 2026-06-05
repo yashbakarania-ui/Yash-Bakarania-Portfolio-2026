@@ -34,6 +34,8 @@ export default function SmoothScroll() {
     els.forEach((el) => io.observe(el));
 
     return () => { cancelAnimationFrame(raf); document.removeEventListener("click", onClick); io.disconnect(); lenis.destroy(); };
+    // Mount-only: initializes Lenis + global click handler + IntersectionObserver. No external deps.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return null;
 }

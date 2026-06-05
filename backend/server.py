@@ -12,7 +12,7 @@ import logging
 import os
 
 import httpx
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -49,20 +49,27 @@ async def proxy(path: str, request: Request):
     body = await request.body()
 
     client = httpx.AsyncClient(timeout=PROXY_TIMEOUT, follow_redirects=False)
+    upstream_req = client.build_request(
+        method=request.method,
+        url=target_url,
+        params=request.query_params,
+        headers=fwd_headers,
+        content=body if body else None,
+    )
+
     try:
-        upstream_req = client.build_request(
-            method=request.method,
-            url=target_url,
-            params=request.query_params,
-            headers=fwd_headers,
-            content=body if body else None,
-        )
         upstream_res = await client.send(upstream_req, stream=True)
     except httpx.RequestError as exc:
         await client.aclose()
         logger.error("Upstream connection failed: %s", exc)
         return JSONResponse(
-            {"detail": "Upstream service unavailable"}, status_code=502
+            {"detail": "Upstream service unavailable"}, status_code=502,
+        )
+    except Exception:  # any other unexpected failure during send
+        await client.aclose()
+        logger.exception("Unexpected proxy error")
+        return JSONResponse(
+            {"detail": "Proxy error"}, status_code=502,
         )
 
     # Strip hop-by-hop response headers

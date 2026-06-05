@@ -28,7 +28,7 @@ export default function About() {
             <h2 className="h-display text-[12vw] md:text-[7vw] reveal">A motion artist <span className="outline-text">obsessed</span> with the beat between frames.</h2>
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
               {ARTIST.bio.split("\n\n").map((p, i) => (
-                <p key={i} className="font-grotesk text-[15px] leading-relaxed text-[var(--ink-muted)] reveal" style={{ transitionDelay: `${i * 120}ms` }}>{p}</p>
+                <p key={`bio-${i}-${p.slice(0, 12)}`} className="font-grotesk text-[15px] leading-relaxed text-[var(--ink-muted)] reveal" style={{ transitionDelay: `${i * 120}ms` }}>{p}</p>
               ))}
             </div>
             <div className="mt-12 grid grid-cols-3 gap-6 md:gap-10">

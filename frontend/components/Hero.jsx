@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ARTIST } from "@/lib/seed";
 
 const splitWords = (line) => line.split(" ").map((w, i) => (
-  <span key={i} className="word reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+  <span key={`${line}-${i}-${w}`} className="word reveal" style={{ transitionDelay: `${i * 70}ms` }}>
     <span>{w}&nbsp;</span>
   </span>
 ));

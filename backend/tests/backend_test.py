@@ -166,8 +166,7 @@ class TestAuth:
         assert s.get(f"{BASE_URL}/api/admin/me", timeout=15).status_code == 200
         rl = s.post(f"{BASE_URL}/api/admin/logout", timeout=15)
         assert rl.status_code in (200, 204)
-        # After logout the cookie should be cleared and /me must 401
-        s2 = requests.Session()  # use a fresh one to remove sticky cookie effects
+        # After logout the cookie should be cleared and /me must 401 on the SAME session.
         # Use the same session; server should have set yb_admin to empty
         r2 = s.get(f"{BASE_URL}/api/admin/me", timeout=15)
         assert r2.status_code == 401, f"expected 401 after logout, got {r2.status_code}"

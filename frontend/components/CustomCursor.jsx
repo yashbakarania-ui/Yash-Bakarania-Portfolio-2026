@@ -56,6 +56,8 @@ export default function CustomCursor() {
       document.removeEventListener("mouseout", onOut);
       document.body.classList.remove("has-custom-cursor");
     };
+    // Mount-only: binds global listeners + RAF loop. Refs are stable, no deps needed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!enabled) return null;

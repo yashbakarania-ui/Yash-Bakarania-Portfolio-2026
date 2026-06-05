@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="py-8 sm:py-12 border-y border-[var(--line)] overflow-hidden">
         <div className="marquee-track reverse slow">
           {items.map((w, i) => (
-            <div key={i} className="flex items-center"><span className="font-display text-[14vw] md:text-[8vw] uppercase tracking-tight whitespace-nowrap px-6 sm:px-10 outline-text">{w}</span><span className="dot-sep" /></div>
+            <div key={`${w}-${i}`} className="flex items-center"><span className="font-display text-[14vw] md:text-[8vw] uppercase tracking-tight whitespace-nowrap px-6 sm:px-10 outline-text">{w}</span><span className="dot-sep" /></div>
           ))}
         </div>
       </div>

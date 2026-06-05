@@ -32,8 +32,8 @@ export default function Testimonials({ list = [] }) {
               </div>
             </div>
             <div className="mt-10 flex gap-2">
-              {list.map((_, idx) => (
-                <button key={idx} onClick={() => setI(idx)} aria-label={`Go to testimonial ${idx + 1}`} className={`h-[3px] transition-all ${idx === safeI ? "w-12 bg-[var(--accent)]" : "w-6 bg-[var(--line)]"}`} />
+              {list.map((item, idx) => (
+                <button key={item.id || item.name || idx} onClick={() => setI(idx)} aria-label={`Go to testimonial ${idx + 1}`} className={`h-[3px] transition-all ${idx === safeI ? "w-12 bg-[var(--accent)]" : "w-6 bg-[var(--line)]"}`} />
               ))}
             </div>
           </div>

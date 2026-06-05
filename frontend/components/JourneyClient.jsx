@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowDown } from "lucide-react";
 import { ARTIST } from "@/lib/seed";
 
 const SplitWords = ({ text }) => (
-  <span>{text.split(" ").map((w, i) => (<span key={i} className="jword" style={{ transitionDelay: `${i * 80}ms` }}><span>{w}&nbsp;</span></span>))}</span>
+  <span>{text.split(" ").map((w, i) => (<span key={`${text}-${i}-${w}`} className="jword" style={{ transitionDelay: `${i * 80}ms` }}><span>{w}&nbsp;</span></span>))}</span>
 );
 
 const Chapter = ({ chapter, index, last, total, refSetter }) => {
@@ -57,6 +57,8 @@ export default function JourneyClient({ list = [] }) {
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => removeEventListener("scroll", onScroll);
+    // Mount-only: global scroll listener; reads stable refs/setters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -64,6 +66,8 @@ export default function JourneyClient({ list = [] }) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("jin"); io.unobserve(e.target); } }), { threshold: 0.18 });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
+    // Re-run only when the chapter list length changes (new nodes to observe).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [list.length]);
 
   return (<>

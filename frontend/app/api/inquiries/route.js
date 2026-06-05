@@ -35,7 +35,10 @@ export async function POST(request) {
       if ((now - recentAt) / 1000 < 60) {
         return NextResponse.json({ detail: "Looks like you already sent this. Give it a moment." }, { status: 429 });
       }
-    } catch {}
+    } catch (err) {
+      // Non-fatal: stored timestamp couldn't be parsed. Skip dedupe and continue accepting the inquiry.
+      console.warn("Inquiry dedupe: could not parse stored created_at", err);
+    }
   }
 
   const hdrs = await headers();
