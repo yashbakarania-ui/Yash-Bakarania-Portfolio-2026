@@ -2,13 +2,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Mail, Phone } from "lucide-react";
-import { ARTIST, MARQUEE_WORDS } from "@/lib/seed";
+import { ARTIST, MARQUEE_WORDS, SEED_SOCIALS } from "@/lib/seed";
 
 export default function Footer() {
   const [time, setTime] = useState("");
+  const [socials, setSocials] = useState(ARTIST.socials);
   useEffect(() => {
     const update = () => setTime(new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }) + " IST");
     update(); const id = setInterval(update, 30000); return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    fetch("/api/content/socials").then((r) => r.json()).then((d) => { if (Array.isArray(d) && d.length) setSocials(d); }).catch(() => {});
   }, []);
   const items = [...MARQUEE_WORDS, ...MARQUEE_WORDS];
   return (
@@ -54,7 +58,7 @@ export default function Footer() {
           <div className="md:col-span-4">
             <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-5">Elsewhere</div>
             <ul className="space-y-3 font-grotesk text-[14px]">
-              {ARTIST.socials.map((s) => {
+              {socials.map((s) => {
                 const soon = s.status === "soon";
                 return (
                   <li key={s.label} className="flex items-center justify-between gap-4 py-2 border-b border-[var(--line)]">
@@ -82,3 +86,4 @@ export default function Footer() {
     </footer>
   );
 }
+

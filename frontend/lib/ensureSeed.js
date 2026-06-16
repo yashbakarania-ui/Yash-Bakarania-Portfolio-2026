@@ -3,7 +3,7 @@ import { hashPassword } from "./auth";
 import { uuid, nowISO } from "./utils";
 import {
   SEED_WORKS, SEED_SHOWREEL, SEED_TESTIMONIALS,
-  SEED_SERVICES, SEED_SKILLS, SEED_JOURNEY, SEED_SEO, SEED_EXPERIENCE
+  SEED_SERVICES, SEED_SKILLS, SEED_JOURNEY, SEED_SEO, SEED_EXPERIENCE, SEED_SOCIALS
 } from "./seed";
 
 let seedPromise = null;
@@ -44,6 +44,7 @@ async function _seedOnce() {
   };
   await seedSingleton("showreel", SEED_SHOWREEL);
   await seedSingleton("seo", SEED_SEO);
+  await seedSingleton("socials", { items: SEED_SOCIALS });
 
   await db.collection("inquiries").createIndex({ created_at: -1 });
   await db.collection("inquiries").createIndex({ email: 1 });

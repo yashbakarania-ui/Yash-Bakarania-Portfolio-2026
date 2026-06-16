@@ -152,6 +152,14 @@ export const ARTIST = {
   ]
 };
 
+export const SEED_SOCIALS = [
+  { order: 1, label: "Instagram", handle: "@yash_bakaraniya", url: "https://www.instagram.com/yash_bakaraniya?igsh=Z3FqajhhMnNpZTl1", status: "live" },
+  { order: 2, label: "LinkedIn", handle: "/in/yash-bakarania", url: "https://www.linkedin.com/in/yash-bakarania?utm_source=share_via&utm_content=profile&utm_medium=member_android", status: "live" },
+  { order: 3, label: "Behance", handle: "Arriving soon", url: "#", status: "soon" },
+  { order: 4, label: "Vimeo", handle: "Arriving soon", url: "#", status: "soon" },
+  { order: 5, label: "YouTube", handle: "@yashmotion", url: "#", status: "soon" }
+];
+
 export const MARQUEE_WORDS = [
   "3D Animation", "Motion Graphics", "AI Storytelling",
   "Brand Films", "Title Design", "Cinematic Direction", "Realtime 3D"

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowUpRight, Send, Check, Mail, Phone, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { ARTIST } from "@/lib/seed";
@@ -11,7 +11,12 @@ export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", company: "", service: SERVICES[0], budget: BUDGETS[1], message: "" });
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [socials, setSocials] = useState(ARTIST.socials);
   const u = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  useEffect(() => {
+    fetch("/api/content/socials").then((r) => r.json()).then((d) => { if (Array.isArray(d) && d.length) setSocials(d); }).catch(() => {});
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -63,7 +68,7 @@ export default function Contact() {
             <div>
               <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--ink-muted)] mb-5">Elsewhere</div>
               <ul className="space-y-1">
-                {ARTIST.socials.map((s) => {
+                {socials.map((s) => {
                   const soon = s.status === "soon";
                   return (
                     <li key={s.label}>

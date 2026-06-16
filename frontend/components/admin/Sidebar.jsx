@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Inbox, Film, Clapperboard, Quote, Briefcase, Cpu, Compass, Search, LogOut, Menu, X, ExternalLink, History } from "lucide-react";
+import { LayoutDashboard, Inbox, Film, Clapperboard, Quote, Briefcase, Cpu, Compass, Search, LogOut, Menu, X, ExternalLink, History, Share2 } from "lucide-react";
 
 const NAV = [
   { to: "/control-room", label: "Dashboard", icon: LayoutDashboard, exact: true },
@@ -14,7 +14,8 @@ const NAV = [
   { to: "/control-room/services", label: "Services", icon: Briefcase },
   { to: "/control-room/skills", label: "Skills", icon: Cpu },
   { to: "/control-room/journey", label: "Journey", icon: Compass },
-  { to: "/control-room/seo", label: "SEO Settings", icon: Search }
+  { to: "/control-room/seo", label: "SEO Settings", icon: Search },
+  { to: "/control-room/socials", label: "Social Handles", icon: Share2 }
 ];
 
 export default function AdminSidebar({ user }) {

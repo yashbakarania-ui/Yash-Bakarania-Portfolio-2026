@@ -90,3 +90,15 @@ export const SEOSchema = z.object({
   theme_color: z.string().default("#FF5F1F"),
   favicon_url: z.string().default("")
 });
+
+export const SocialItemSchema = z.object({
+  order: z.coerce.number().int().default(0),
+  label: z.string().min(1),
+  handle: z.string().default(""),
+  url: z.string().default("#"),
+  status: z.enum(["live", "soon"]).default("live")
+});
+
+export const SocialsSchema = z.object({
+  items: z.array(SocialItemSchema).default([])
+});
